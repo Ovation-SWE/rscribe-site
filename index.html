@@ -3,289 +3,229 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>rScribe — hands-free voice reporting for field crews</title>
-<meta name="description" content="rScribe turns what field crews say into structured, located reports. Hands-free on Android, built for storm damage assessment. Site under construction.">
-<meta property="og:title" content="rScribe">
-<meta property="og:description" content="Hands-free voice reporting for field crews. Under construction.">
+<title>Rscribe: spoken storm damage reports, on the utility's own server</title>
+<meta name="description" content="A lineworker says what is broken. Rscribe turns it into a fault on the utility's map, using AI that runs on the utility's own server. In development: no crew has used it yet.">
+<meta property="og:title" content="Rscribe: say what you see, get a located report">
+<meta property="og:description" content="Spoken storm damage reports for electric utilities, with AI that runs on the utility's own server. In development.">
 <meta property="og:url" content="https://rscribe.ai/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://rscribe.ai/img/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://rscribe.ai/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root {
-  --bg: #f7f6f2;
-  --surface: #ffffff;
-  --ink: #16181d;
-  --muted: #5b606b;
-  --line: #e3e1da;
-  --accent: #e8590c;
-  --accent-soft: #fff0e6;
-  --ok: #2b8a3e;
-  --ok-soft: #e6f4ea;
-  --plan: #1c7ed6;
-  --plan-soft: #e7f1fb;
-  --tape-a: #ffd43b;
-  --tape-b: #16181d;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #101216;
-    --surface: #181b21;
-    --ink: #eceef2;
-    --muted: #9aa0ab;
-    --line: #2a2e37;
-    --accent: #ff8a3d;
-    --accent-soft: #2b1d14;
-    --ok: #69db7c;
-    --ok-soft: #15261a;
-    --plan: #74c0fc;
-    --plan-soft: #14212e;
-  }
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
-h1, h2, h3 { font-family: "Space Grotesk", Inter, system-ui, sans-serif; line-height: 1.15; margin: 0; }
-a { color: inherit; }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-
-/* construction tape */
-.tape {
-  background: repeating-linear-gradient(-45deg, var(--tape-a) 0 18px, var(--tape-b) 18px 36px);
-  padding: 6px 0;
-}
-.tape p {
-  margin: 0 auto;
-  width: fit-content;
-  max-width: calc(100% - 32px);
-  background: var(--tape-a);
-  color: #16181d;
-  font-weight: 600;
-  font-size: 14px;
-  padding: 4px 14px;
-  text-align: center;
-  border: 2px solid #16181d;
-}
-
-header.top { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
-.logo { display: flex; align-items: center; gap: 10px; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 22px; text-decoration: none; }
-.logo svg { width: 30px; height: 30px; }
-nav a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: 15px; }
-nav a:hover { color: var(--ink); }
-@media (max-width: 640px) { nav { display: none; } }
-
-.hero { padding: 56px 0 72px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
-@media (max-width: 860px) { .hero { grid-template-columns: 1fr; padding-top: 24px; } }
-.badge {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: var(--accent-soft); color: var(--accent);
-  font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; margin-bottom: 22px;
-}
-.badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse 1.6s infinite; }
-@keyframes pulse { 50% { opacity: .3; } }
-@media (prefers-reduced-motion: reduce) { .badge::before, .wave span { animation: none !important; } }
-.hero h1 { font-size: clamp(36px, 6vw, 60px); letter-spacing: -0.02em; }
-.hero h1 em { font-style: normal; color: var(--accent); }
-.hero p.lead { font-size: 19px; color: var(--muted); margin: 22px 0 30px; max-width: 34em; }
-.cta { display: flex; gap: 12px; flex-wrap: wrap; }
-.btn { display: inline-block; padding: 12px 20px; border-radius: 10px; font-weight: 600; text-decoration: none; font-size: 15px; }
-.btn.primary { background: var(--ink); color: var(--bg); }
-.btn.ghost { border: 1px solid var(--line); background: var(--surface); }
-
-/* phone mock */
-.phone {
-  justify-self: center; width: 270px; max-width: 100%;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 34px;
-  padding: 22px 18px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.35);
-}
-.phone .bar { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 18px; }
-.phone .quote { font-size: 15px; background: var(--bg); border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; }
-.phone .quote small { display: block; color: var(--muted); font-size: 11px; margin-bottom: 4px; text-transform: uppercase; letter-spacing: .06em; }
-.wave { display: flex; align-items: center; gap: 3px; height: 34px; margin: 6px 0 16px; }
-.wave span { flex: 1; height: 40%; background: var(--accent); border-radius: 2px; animation: wv 1.2s ease-in-out infinite; }
-@keyframes wv { 0%,100% { height: 20%; } 50% { height: 100%; } }
-.card { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: 13px; }
-.card .row { display: flex; justify-content: space-between; padding: 3px 0; }
-.card .row span:first-child { color: var(--muted); }
-.card .sev { color: var(--accent); font-weight: 600; }
-
-section { padding: 72px 0; border-top: 1px solid var(--line); }
-section h2 { font-size: clamp(28px, 4vw, 38px); letter-spacing: -0.01em; }
-section .sub { color: var(--muted); margin: 12px 0 36px; max-width: 42em; font-size: 17px; }
-
-.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: s; }
-@media (max-width: 860px) { .steps { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
-.step { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
-.step::before { counter-increment: s; content: counter(s); font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 14px; color: var(--accent); display: block; margin-bottom: 10px; }
-.step h3 { font-size: 18px; margin-bottom: 8px; }
-.step p { margin: 0; color: var(--muted); font-size: 15px; }
-
-.legend { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 26px; font-size: 14px; color: var(--muted); }
-.pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
-.pill.ok { background: var(--ok-soft); color: var(--ok); }
-.pill.plan { background: var(--plan-soft); color: var(--plan); }
-.pill.wip { background: var(--accent-soft); color: var(--accent); }
-
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-@media (max-width: 860px) { .grid { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
-.feat { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
-.feat h3 { font-size: 18px; }
-.feat p { margin: 0; color: var(--muted); font-size: 15px; flex: 1; }
-
-.timeline { list-style: none; margin: 0; padding: 0; position: relative; }
-.timeline::before { content: ""; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
-.timeline li { position: relative; padding: 0 0 30px 44px; }
-.timeline li::before {
-  content: ""; position: absolute; left: 4px; top: 6px; width: 16px; height: 16px; border-radius: 50%;
-  background: var(--bg); border: 3px solid var(--line);
-}
-.timeline li.done::before { border-color: var(--ok); background: var(--ok); }
-.timeline li.now::before { border-color: var(--accent); }
-.timeline h3 { font-size: 19px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-.timeline p { margin: 6px 0 0; color: var(--muted); max-width: 46em; }
-
-.hw { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-@media (max-width: 720px) { .hw { grid-template-columns: 1fr; } }
-
-.notice { background: var(--surface); border: 2px dashed var(--line); border-radius: 18px; padding: 36px; text-align: center; }
-.notice h2 { margin-bottom: 12px; }
-.notice p { color: var(--muted); max-width: 36em; margin: 0 auto; }
-
-footer { border-top: 1px solid var(--line); padding: 30px 0 50px; color: var(--muted); font-size: 14px; }
-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<div class="tape" role="note"><p>🚧 Under construction: rscribe.ai is being built. Features and details will change.</p></div>
+<div class="tape" role="note"><p>In development. No utility crew has used Rscribe yet.</p></div>
 
 <div class="wrap">
   <header class="top">
-    <a class="logo" href="#" aria-label="rScribe home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g fill="#fff"><rect x="7" y="13" width="3" height="6" rx="1.5"/><rect x="12" y="9" width="3" height="14" rx="1.5"/><rect x="17" y="6" width="3" height="20" rx="1.5"/><rect x="22" y="11" width="3" height="10" rx="1.5"/></g></svg>
-      rScribe
-    </a>
-    <nav>
+    <a class="logo" href="/" aria-label="Rscribe home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e8590c"/><g fill="#fff"><rect x="7" y="13" width="3" height="6" rx="1.5"/><rect x="12" y="9" width="3" height="14" rx="1.5"/><rect x="17" y="6" width="3" height="20" rx="1.5"/><rect x="22" y="11" width="3" height="10" rx="1.5"/></g></svg>Rscribe</a>
+    <nav aria-label="Main">
       <a href="#how">How it works</a>
-      <a href="#features">Features</a>
-      <a href="#roadmap">Roadmap</a>
+      <a href="#video">Video</a>
+      <a href="#field">In the field</a>
+      <a href="#desk">At the desk</a>
+      <a href="#status">Where it stands</a>
+      <a href="features.html">Every feature</a>
     </nav>
   </header>
-
-  <div class="hero">
-    <div>
-      <span class="badge">In development · pilot not yet open</span>
-      <h1>Say what you see.<br><em>Get a located report.</em></h1>
-      <p class="lead">rScribe is hands-free voice reporting for field crews. A lineworker assessing storm damage speaks into their phone, and rScribe turns it into a structured report with a place on the map, without anyone typing or stopping the truck.</p>
-      <div class="cta">
-        <a class="btn primary" href="#features">See what's built</a>
-        <a class="btn ghost" href="#roadmap">View the roadmap</a>
-      </div>
-    </div>
-    <div class="phone" aria-hidden="true">
-      <div class="bar"><span>Shift on</span><span>● Recording</span></div>
-      <div class="quote"><small>Heard</small>"Okay field voice. Pole down across Elm Street, about two hundred feet behind me. Lines on the road. This is urgent."</div>
-      <div class="wave"><span></span><span style="animation-delay:.1s"></span><span style="animation-delay:.2s"></span><span style="animation-delay:.3s"></span><span style="animation-delay:.4s"></span><span style="animation-delay:.5s"></span><span style="animation-delay:.6s"></span><span style="animation-delay:.7s"></span><span style="animation-delay:.8s"></span><span style="animation-delay:.9s"></span><span style="animation-delay:.2s"></span><span style="animation-delay:.5s"></span></div>
-      <div class="card">
-        <div class="row"><span>Type</span><span>Pole down</span></div>
-        <div class="row"><span>Severity</span><span class="sev">Urgent</span></div>
-        <div class="row"><span>Where</span><span>~200 ft back on Elm St</span></div>
-        <div class="row"><span>Hazard</span><span>Lines on road</span></div>
-      </div>
-    </div>
-  </div>
 </div>
 
-<section id="how">
+<main>
+<div class="wrap hero">
+  <div class="herotext">
+    <h1>Say what you see. <em>Get a located report.</em></h1>
+    <div>
+      <p class="lead">After a storm, a lineworker describes the damage out loud. Rscribe writes it down, works out what is broken and where, and puts it on the dispatcher's map. All of it runs on one machine the utility owns.</p>
+      <div class="cta">
+        <a class="btn primary" href="#video">Watch one fault, start to finish</a>
+        <a class="btn" href="#status">See what isn't done</a>
+      </div>
+    </div>
+  </div>
+  <div class="stage">
+    <picture><source srcset="img/console-ops-dark.webp" media="(prefers-color-scheme: dark)"><img class="desk" src="img/console-ops.webp" width="1440" height="900" alt="The Rscribe web console: a street map with faults, crews and power lines, a list of what needs attention, and a live fault queue."></picture>
+    <img class="hand" src="img/phone-home_recording.webp" width="400" height="900" alt="The Rscribe phone app recording a report, with large Stop recording and Mark urgent buttons.">
+  </div>
+  <p class="cap">Real screens from the app and the console, showing sample data for a made-up utility.</p>
+</div>
+
+<section>
   <div class="wrap">
-    <h2>How it works</h2>
-    <p class="sub">Built for gloves, rain and a moving truck. The worker's hands and eyes stay on the job.</p>
-    <div class="steps">
-      <div class="step"><h3>Start a shift</h3><p>The worker presses Start. The phone only listens after that, and nobody can switch it on remotely.</p></div>
-      <div class="step"><h3>Speak a report</h3><p>A wake phrase starts recording, with the last half second kept so the first word isn't lost. A stop phrase or silence ends it.</p></div>
-      <div class="step"><h3>Sent securely</h3><p>Audio and the GPS trail upload in encrypted pieces when there's signal. Urgent reports go first.</p></div>
-      <div class="step"><h3>Confirm by voice</h3><p>The phone reads the report back. The worker says confirm, change or cancel.</p></div>
+    <div class="parts">
+      <div><h3 class="f">A phone app</h3><p>For scouters and repair crews. Spoken reports with photos and location, nearby faults, jobs and messages. Android today. An iPhone version is being built.</p></div>
+      <div><h3>A server in your building</h3><p>One machine turns speech into text, pulls out the facts, places the fault and keeps the record. The AI models run on it too.</p></div>
+      <div><h3 class="d">A web console</h3><p>For dispatchers, supervisors, administrators and auditors. A live map, dispatch, crews, closeout and reports.</p></div>
     </div>
   </div>
 </section>
 
-<section id="features">
+<section id="how" style="padding-top:0">
   <div class="wrap">
-    <h2>Features</h2>
-    <p class="sub">What the Android app does today in development and emulator testing, and what's coming next. Real-world testing on phones and earbuds is still ahead.</p>
-    <div class="legend">
-      <span><span class="pill ok">Built</span> working in development builds</span>
-      <span><span class="pill wip">Next</span> being built now or blocked on outside setup</span>
-      <span><span class="pill plan">Planned</span> on the roadmap</span>
-    </div>
-    <div class="grid">
-      <div class="feat"><span class="pill ok" style="align-self:flex-start">Built</span><h3>Hands-free capture</h3><p>Wake phrase and stop phrase, silence detection, a 5-minute safety cap, and sounds and vibrations so the worker never needs to look at the screen.</p></div>
-      <div class="feat"><span class="pill ok" style="align-self:flex-start">Built</span><h3>Works offline</h3><p>Recordings are saved in small pieces and upload when signal returns. Crashes, reboots and airplane mode don't lose a report.</p></div>
-      <div class="feat"><span class="pill ok" style="align-self:flex-start">Built</span><h3>Location trail</h3><p>Every report carries where the worker was and where they'd been, lined up to the same clock as the audio.</p></div>
-      <div class="feat"><span class="pill ok" style="align-self:flex-start">Built</span><h3>Urgent fast path</h3><p>Saying "this is urgent" or pressing the Hazard button sends a report to the front of the queue.</p></div>
-      <div class="feat"><span class="pill ok" style="align-self:flex-start">Built</span><h3>Voice review</h3><p>The report is read back aloud and the worker confirms, corrects or cancels by voice. Every change is kept in its history.</p></div>
-      <div class="feat"><span class="pill ok" style="align-self:flex-start">Built</span><h3>Private by design</h3><p>Encrypted on the phone, signed on upload, and wiped from the phone once the server confirms receipt. Logs never contain what was said.</p></div>
-      <div class="feat"><span class="pill wip" style="align-self:flex-start">Next</span><h3>Earbud microphone</h3><p>Speak through Bluetooth earbuds and start a report with the earbud button.</p></div>
-      <div class="feat"><span class="pill plan" style="align-self:flex-start">Planned</span><h3>AI transcription and extraction</h3><p>Turn speech into text, then pull out the type of damage, severity, distance, direction and landmarks.</p></div>
-      <div class="feat"><span class="pill plan" style="align-self:flex-start">Planned</span><h3>Pinpoint on the map</h3><p>Resolve "two hundred feet behind me" along the road actually driven, snap to nearby poles and transformers, and show how sure the location is.</p></div>
-      <div class="feat"><span class="pill plan" style="align-self:flex-start">Planned</span><h3>Manager dashboard</h3><p>A live map of reports with a status workflow from new to resolved, audio playback with transcript, and sensitive sites highlighted.</p></div>
-      <div class="feat"><span class="pill plan" style="align-self:flex-start">Planned</span><h3>Exports and integrations</h3><p>CSV, GeoJSON, KML and GPX downloads, and sending reports into the GIS and work-order systems crews already use.</p></div>
-      <div class="feat"><span class="pill plan" style="align-self:flex-start">Planned</span><h3>Ask the protocols</h3><p>Ask a question about your company's own procedures and get an answer with its source, or a clear "not covered".</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="hardware">
-  <div class="wrap">
-    <h2>Dedicated recorders</h2>
-    <p class="sub">Alongside the phone app, we're prototyping small wearable recorders for crews who'd rather not use a phone.</p>
-    <div class="hw">
-      <div class="feat"><span class="pill ok" style="align-self:flex-start">Prototype</span><h3>Pocket voice recorder</h3><p>Tap to record onto an SD card. Recording never depends on Wi-Fi; files upload automatically when a known network is in range, and a desktop tool splits them into clips ready for transcription.</p></div>
-      <div class="feat"><span class="pill ok" style="align-self:flex-start">Prototype</span><h3>GPS recorder</h3><p>Everything the voice recorder does, plus a built-in GPS that logs position all shift and tags every recording with where it was made.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="roadmap">
-  <div class="wrap">
-    <h2>Roadmap</h2>
-    <p class="sub">Where rScribe is today. US English only for the first pilot.</p>
-    <ol class="timeline">
-      <li class="done"><h3>Capture on the phone <span class="pill ok">Done</span></h3><p>Shifts, recording, the location trail and crash-safe storage.</p></li>
-      <li class="done"><h3>Secure sync <span class="pill ok">Done</span></h3><p>Encrypted storage, sign-in, resumable uploads and the server's storage layer.</p></li>
-      <li class="done"><h3>Hands-free voice <span class="pill ok">Done</span></h3><p>Wake and stop phrases, urgent reports, and handling of calls and other interruptions.</p></li>
-      <li class="done"><h3>Review loop <span class="pill ok">Done</span></h3><p>Read-back, voice confirmation, on-screen editing and offline corrections, tested end to end with no hands.</p></li>
-      <li class="now"><h3>Hardening and real devices <span class="pill wip">In progress</span></h3><p>Security hardening is largely done. Next: testing on real phones and earbuds, production setup, private distribution, and legal review of consent and retention.</p></li>
-      <li><h3>Server AI <span class="pill plan">Planned</span></h3><p>Speech-to-text chosen by testing on real field audio, structured extraction, and the location engine.</p></li>
-      <li><h3>Manager dashboard and pilot <span class="pill plan">Planned</span></h3><p>The map and report workflow for supervisors, then a first pilot with a US utility.</p></li>
+    <h2>One broken pole, seven steps</h2>
+    <p class="sub">Rscribe is built for small US electric utilities, such as co-ops and municipal systems, that won't send crew recordings to someone else's cloud.</p>
+    <ol class="route">
+      <li class="on-f"><p class="w">In the field</p><h3>Speak</h3><p>The scouter says "okay scribe" or presses Record, then describes the damage. The phone keeps the audio, the path driven and any photos.</p></li>
+      <li class="on-f"><p class="w">In the field</p><h3>Send</h3><p>The recording is encrypted, signed and uploaded in pieces. With no signal it waits. Urgent reports go first.</p></li>
+      <li class="on-s"><p class="w">On the server</p><h3>Write it down</h3><p>A speech model turns the audio into text, nudged toward the utility's own circuit names and materials.</p></li>
+      <li class="on-f"><p class="w">In the field</p><h3>Check</h3><p>The scouter fixes any wrong word before the AI reads the text. Urgent reports skip this wait.</p></li>
+      <li class="on-s"><p class="w">On the server</p><h3>Understand and place</h3><p>A language model fills in a fixed form: what, how bad, which equipment, what materials. The fault goes on the pole that was named, or in a shaded area when the place isn't exact.</p></li>
+      <li class="on-d"><p class="w">At the desk</p><h3>Dispatch</h3><p>The fault shows up on the map with a priority and the reasons for it. A dispatcher picks a crew and sets a restore time.</p></li>
+      <li class="on-d"><p class="w">Field and desk</p><h3>Fix and close</h3><p>The crew marks it fixed and takes an after photo. A supervisor checks the work and closes the fault.</p></li>
     </ol>
   </div>
 </section>
 
-<section>
+<section id="video" class="dark">
   <div class="wrap">
-    <div class="notice">
-      <h2>🚧 More coming soon</h2>
-      <p>This site is under construction while rScribe is built. Pilot sign-up, documentation and contact details will be added here.</p>
+    <h2>One fault, both sides, in under two minutes</h2>
+    <p class="sub">A line is down across a county road. Follow it from the scouter's truck and the dispatcher's desk at the same time. The clock shows example times, not measurements.</p>
+    <video class="main" controls preload="none" playsinline poster="video/one-fault.webp" width="1920" height="1080" aria-label="One fault from both sides, 1 minute 44 seconds, captions on screen"><source src="video/one-fault.mp4" type="video/mp4"><a href="video/one-fault.mp4">Download the video</a></video>
+    <div class="tour">
+      <div>
+        <video id="full" controls preload="none" playsinline poster="video/full-tour.webp" width="1920" height="1080" aria-label="The full tour, 20 minutes, captions on screen"><source src="video/full-tour.mp4" type="video/mp4"><a href="video/full-tour.mp4">Download the video</a></video>
+        <p class="cap">Made 27 December 2026. Since then an iPhone app has been started, a first set of real voice recordings has been scored, and the console has gained Watches. Where the video and this page differ, this page is newer. The narrator is a computer voice, and captions are on screen.</p>
+      </div>
+      <div>
+        <h3>The full tour, 20 minutes</h3>
+        <ol class="chap">
+          <li><button data-t="0"><span>0:00</span><span>What Rscribe is</span></button></li>
+          <li><button data-t="58"><span>0:58</span><span>The scouter's side</span></button></li>
+          <li><button data-t="453.4"><span>7:33</span><span>What the server does</span></button></li>
+          <li><button data-t="633"><span>10:33</span><span>The manager's side</span></button></li>
+          <li><button data-t="949.4"><span>15:49</span><span>Arranging the console</span></button></li>
+          <li><button data-t="998.3"><span>16:38</span><span>Security and running it</span></button></li>
+          <li><button data-t="1064.1"><span>17:44</span><span>One fault, both sides</span></button></li>
+          <li><button data-t="1168"><span>19:28</span><span>What is not done</span></button></li>
+        </ol>
+      </div>
     </div>
   </div>
 </section>
 
-<footer>
+<section id="field">
   <div class="wrap">
-    <span>© 2026 rScribe</span>
-    <span>rscribe.ai · under construction</span>
+    <h2 class="f">In the field: hands on the job</h2>
+    <p class="sub">Large buttons, spoken feedback and almost no typing. The phone listens only after the worker presses Start shift, and nothing on the server can switch the microphone on.</p>
+    <div class="phones">
+      <figure><button class="zoom" data-title="Check the words"><img loading="lazy" src="img/phone-check_transcript.webp" width="400" height="900" alt="Transcript check screen with one doubtful word marked"></button><figcaption><b>Check the words</b>Tap a doubtful word to fix it before the AI reads the text.</figcaption></figure>
+      <figure><button class="zoom" data-title="Quick assessment"><img loading="lazy" src="img/phone-review_assessment.webp" width="411" height="859" alt="Quick assessment screen with large chips for condition, hazard and materials"></button><figcaption><b>Quick assessment</b>Large choices for condition, hazard and materials.</figcaption></figure>
+      <figure><button class="zoom" data-title="Mark up a photo"><img loading="lazy" src="img/phone-markup.webp" width="400" height="900" alt="Photo markup screen with an arrow, a ring and a note"></button><figcaption><b>Mark up a photo</b>Arrows, rings and notes. The original stays as taken.</figcaption></figure>
+      <figure><button class="zoom" data-title="Messages from dispatch"><img loading="lazy" src="img/phone-inbox.webp" width="400" height="900" alt="Messages screen with an urgent message to acknowledge"></button><figcaption><b>Messages from dispatch</b>Read aloud when the worker is free.</figcaption></figure>
+    </div>
+    <dl class="facts">
+      <div><dt>Works with no signal</dt><dd>Recordings, photos, corrections and location wait on the phone and send later. Only the first sign-in needs a connection.</dd></div>
+      <div><dt>Urgent means urgent</dt><dd>Say "this is urgent" or press Hazard. The fault is filed when the upload starts, before the audio has finished arriving.</dd></div>
+      <div><dt>Hear it back</dt><dd>The phone can read a report aloud. Answer by voice: confirm, change or cancel.</dd></div>
+      <div><dt>Know what's ahead</dt><dd>An offline map of nearby faults, an alert when driving toward one, and road-blocked and flooding warnings from other crews.</dd></div>
+      <div><dt>Deleted only after proof</dt><dd>The phone's copy is encrypted, and is destroyed only once the server has sent a signed receipt.</dd></div>
+      <div><dt>The wake phrase isn't dependable yet</dt><dd>It was weak with a radio talking in the cab, and has been tried by hand on one phone model. The Record button always works.</dd></div>
+    </dl>
   </div>
-</footer>
+</section>
 
+<section id="desk" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="d">At the desk: every fault, and who can go</h2>
+    <p class="sub">The console is served by the utility's own server and loads nothing from the internet. Where it has no data for something, it says so and shows no number.</p>
+    <div class="screens">
+      <figure class="wide"><button class="zoom" data-title="Watches"><img loading="lazy" src="img/console-watches.webp" width="1440" height="900" alt="The ops map with a Live box saying that circuit CKT-14A has 4 critical open faults with no crew, and fault density shaded on the map"></button><figcaption><b>Watches, new in December</b>Say what to look out for, such as "tell me when any feeder has 3 critical faults with no crew". You check the rule before it is saved, and a line appears here while it is true. Asking in words is off until the utility turns it on, and you can also fill in the rule by hand. Watches never move, hide or silence anything else.</figcaption></figure>
+      <figure><button class="zoom" data-title="Dispatch"><img loading="lazy" src="img/console-dispatch.webp" width="1440" height="900" alt="Dispatch dialog with a priority score breakdown and a list of crews with travel times"></button><figcaption><b>Dispatch</b>The priority and why, crews by travel time, and a restore time.</figcaption></figure>
+      <figure><button class="zoom" data-title="Report"><img loading="lazy" src="img/console-report.webp" width="1440" height="900" alt="One report with its fields, audio, transcript and a map with uncertainty rings"></button><figcaption><b>Report</b>Audio, transcript, the fields the AI filled in, and how sure the location is.</figcaption></figure>
+      <figure><button class="zoom" data-title="Storm numbers"><img loading="lazy" src="img/console-kpis.webp" width="1440" height="900" alt="Storm numbers: customers out, open faults, faults by stage and outages by territory"></button><figcaption><b>Storm numbers</b>Faults by stage, repair times and an estimate of customers out, with a PDF.</figcaption></figure>
+      <figure><button class="zoom" data-title="Closeout"><img loading="lazy" src="img/console-closeout.webp" width="1440" height="922" alt="Closeout screen with before and after photos and a safe to re-energize checklist"></button><figcaption><b>Closeout</b>Before and after photos, a re-energize checklist and a supervisor's sign-off.</figcaption></figure>
+      <figure><button class="zoom" data-title="Before and after imagery"><img loading="lazy" src="img/console-swipe.webp" width="1440" height="900" alt="Two aerial pictures side by side under the faults with a slider between them"></button><figcaption><b>Before and after imagery</b>Slide between two aerial pictures under the faults.</figcaption></figure>
+      <figure><button class="zoom" data-title="Ask for a layout change"><img loading="lazy" src="img/console-preview.webp" width="1440" height="900" alt="A preview of three proposed layout changes, with one request listed as not done"></button><figcaption><b>Arrange it by asking</b>Type the change you want. You see a preview, and nothing applies until you approve.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <h2>It stays in the building</h2>
+    <p class="sub">Speech recognition, the language model, search and the map all run on the utility's own server. No recording, transcript or photo goes to a cloud service.</p>
+    <dl class="facts">
+      <div><dt>AI that shows its work</dt><dd>A pole number or circuit nobody said is thrown out. The model may raise a severity, never lower it. A second check flags doubtful values for a person, and unclear reports wait for one.</dd></div>
+      <div><dt>It works when the AI doesn't</dt><dd>If the model hasn't answered in 20 seconds, fixed rules make the report without it.</dd></div>
+      <div><dt>A record that shows tampering</dt><dd>Each audit entry is chained to the one before. An evidence pack per work order can be checked by a separate tool, away from the server.</dd></div>
+      <div><dt>Your keys, your rules</dt><dd>The utility signs its own copy of the app, sets how long things are kept, and can place legal holds.</dd></div>
+      <div><dt>Data that moves</dt><dd>Load poles and lines from GeoJSON, Shapefile or CSV. Export in five formats, or read faults from ArcGIS and QGIS with a read-only key.</dd></div>
+      <div><dt>Modest hardware</dt><dd>It has been measured on one Apple M5 Pro Mac with 48 GB of memory. It also installs on Linux with an NVIDIA card, but that speed is unmeasured.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="measured">
+  <div class="wrap">
+    <h2>What we have measured</h2>
+    <p class="sub">These are our own tests, on invented reports, computer voices and one person reading scripts. They don't show how Rscribe will do with a real crew in a storm.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th scope="col">What</th><th scope="col">Result</th><th scope="col">How it was tested</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Words heard wrong</th><td>1.2%</td><td>39 recordings of one person reading 16 scripts, mostly in a quiet room. We chose our settings using these same recordings, so expect worse on new voices.</td></tr>
+        <tr><th scope="row">Reports with every field right</th><td>53 of 90</td><td>Invented written reports. The type of damage was right on 92% and the severity on 98%. This is why a person still checks each report.</td></tr>
+        <tr><th scope="row">Same, from a real voice</th><td>31 of 39</td><td>The recordings above. Of the 8 with an error, 4 were flagged for a person and 4 were not. 12 correct ones were flagged needlessly.</td></tr>
+        <tr><th scope="row">Reports a minute</th><td>30</td><td>On one Mac, with 95% on the map within 60 seconds. A short run of 40 computer-voice reports.</td></tr>
+        <tr><th scope="row">Lookups outside the building</th><td>0</td><td>10 minutes on a sealed network on 23 December. The AI part of that test used smaller stand-in models.</td></tr>
+        <tr><th scope="row">Layout requests done right</th><td>94 of 103</td><td>Typed requests kept back from tuning, such as "move the fault queue to the left".</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="status" style="padding-top:0">
+  <div class="wrap">
+    <h2>Where it stands</h2>
+    <p class="sub">As of 31 December 2026. Most of the software is built. Proof in the field is not.</p>
+    <div class="stand">
+      <div>
+        <h3 class="good">Built and running in our tests</h3>
+        <ul>
+          <li><b>The Android app.</b> The whole spoken loop has worked on a Samsung phone against a full server, using a computer voice in a quiet room.</li>
+          <li><b>The server and its AI.</b> Speech, fact extraction, location, search and the audit record, running together on one Mac.</li>
+          <li><b>The web console.</b> Checked in Chromium, Firefox and WebKit with 400 sample faults.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="open">Not done</h3>
+        <ul>
+          <li><b>No real crew has used it.</b> Rain, wind, gloves, glare and truck noise are untested.</li>
+          <li><b>The iPhone app isn't available.</b> It runs in Apple's simulator and has never run on an iPhone.</li>
+          <li><b>Legal review is open.</b> Consent wording and how long recordings are kept wait on a lawyer.</li>
+          <li><b>No independent security test.</b> The evidence so far is our own.</li>
+          <li><b>No link to outage, ERP or work-order systems.</b> Data moves by import and export.</li>
+          <li><b>English only, United States only.</b></li>
+        </ul>
+      </div>
+    </div>
+    <h3 style="margin-top:56px">What has to happen next</h3>
+    <ol class="next">
+      <li>Finish the legal review. Nobody outside the team uses the app before that.</li>
+      <li>Test with real voices, vehicles, weather, phones and earbuds.</li>
+      <li>Run a first pilot with a US utility, and fit the roles and checklists to how it works. Pilot sign-up isn't open yet.</li>
+    </ol>
+    <div class="cta"><a class="btn primary" href="features.html">Look up any feature and its status</a></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Rscribe</span><span>Map data © OpenStreetMap contributors. Terrain © Mapterhorn.</span></div></footer>
+
+<dialog id="zoom" aria-labelledby="zt"><div><strong id="zt"></strong><button type="button">Close</button></div><img alt=""></dialog>
+<script>
+const box=document.getElementById("zoom"),big=box.querySelector("img");
+document.querySelectorAll(".zoom").forEach(b=>b.addEventListener("click",()=>{
+  const i=b.querySelector("img");big.src=i.src;big.alt=i.alt;document.getElementById("zt").textContent=b.dataset.title;box.showModal();
+}));
+box.addEventListener("click",e=>{if(e.target===box||e.target.closest("button"))box.close()});
+const full=document.getElementById("full");
+document.querySelectorAll("[data-t]").forEach(b=>b.addEventListener("click",()=>{
+  const go=()=>{full.currentTime=+b.dataset.t;full.play()};
+  if(full.readyState)go();else{full.addEventListener("loadedmetadata",go,{once:true});full.preload="metadata";full.load()}
+}));
+const vids=[...document.querySelectorAll("video")];
+vids.forEach(v=>v.addEventListener("play",()=>vids.forEach(o=>o!==v&&o.pause())));
+</script>
 </body>
 </html>

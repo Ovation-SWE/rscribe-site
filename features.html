@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every Rscribe feature and its status</title>
+<meta name="description" content="216 Rscribe features in plain words, each marked as built, built with a limit, waiting or not built.">
+<link rel="canonical" href="https://rscribe.ai/features.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="tape" role="note"><p>In development. No utility crew has used Rscribe yet.</p></div>
+<div class="wrap">
+<header class="top"><a class="logo" href="/" aria-label="Rscribe home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e8590c"/><g fill="#fff"><rect x="7" y="13" width="3" height="6" rx="1.5"/><rect x="12" y="9" width="3" height="14" rx="1.5"/><rect x="17" y="6" width="3" height="20" rx="1.5"/><rect x="22" y="11" width="3" height="10" rx="1.5"/></g></svg>Rscribe</a><nav aria-label="Main">
+      <a href="/#how">How it works</a>
+      <a href="/#video">Video</a>
+      <a href="/#field">In the field</a>
+      <a href="/#desk">At the desk</a>
+      <a href="/#status">Where it stands</a>
+      <a href="features.html" aria-current="page">Every feature</a>
+    </nav></header>
+<main style="padding:40px 0 96px">
+<h1>Every feature</h1>
+<p class="sub">All 216, in plain words, as of 31 December 2026. The video tour shows the 208 that were on the list on 27 December.</p>
+<dl class="key">
+<dt class="pill b">Built</dt><dd>The code and its automated tests exist. It has not been proven by a real crew. 187 features.</dd>
+<dt class="pill l">Built, with a limit</dt><dd>Built, with a shortfall you should know about. 18 features.</dd>
+<dt class="pill w">Waiting</dt><dd>Needs real hardware, a utility's input or a legal review before it can be finished. 7 features.</dd>
+<dt class="pill n">Not built</dt><dd>No work on it has shipped. 4 features.</dd>
+</dl>
+<div class="tools" hidden><input id="q" type="search" placeholder="Find a feature" aria-label="Find a feature">
+<button data-s="b" aria-pressed="false">Built</button><button data-s="l" aria-pressed="false">With a limit</button><button data-s="w" aria-pressed="false">Waiting</button><button data-s="n" aria-pressed="false">Not built</button><span id="count" role="status"></span></div>
+<p id="none" class="sub" hidden>No feature matches. Clear the search or the status buttons to see them all.</p>
+<section class="area" id="phone"><h2>Phone app</h2><p>The Android app a scouter or repair crew carries. It is designed for someone driving a truck in bad weather: large buttons, spoken feedback, and almost no typing.</p>
+<div class="group"><h3>Shifts and recording</h3>
+<div class="row" data-s="b"><b>Start shift and Stop shift</b><div><p>The phone listens only after the worker presses Start shift. Nothing can switch listening on from the server, at start-up or in the background.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Always-visible notification</b><div><p>While a shift runs, a notification stays on screen so the worker always knows the app is listening, and can stop it from there.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="l"><b>Wake phrase</b><div><p>Saying "okay scribe" starts a report with no hands. The phrase is recognized on the phone itself, which notes only that it heard the phrase and never keeps that sound.</p><p class="lim">Tested with computer voices and on one Samsung phone. It was weak when a radio was talking in the cab, and that phone cannot hear it while the phone itself is speaking. Pressing Record always works.</p></div><span class="pill l">Built, with a limit</span></div>
+<div class="row" data-s="b"><b>Button, widget and notification start</b><div><p>A report can also be started with one tap from the app, a home-screen widget or the notification.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Pre-roll</b><div><p>The phone holds the last few seconds of sound in memory, never on disk, so the first word is not lost. Half a second is kept when a report starts, two seconds at most.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Four ways to stop</b><div><p>A recording ends when the worker says "finish report" or "stop recording", goes quiet (after a warning tone), presses a button, or reaches 5 minutes. If someone talks over the end phrase, a knock says the phone is still recording, and saying the phrase again ends it.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Sounds and vibrations</b><div><p>Short tones and buzzes say what is happening, so the worker need not look at the screen. A quiet mode uses vibration only. While the microphone is recording the phone never speaks, because its own voice ended up in reports. Marking urgent and the silence warning answer with a tone and a buzz.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Urgent reports</b><div><p>Saying "this is urgent" or pressing Hazard marks a report urgent. It uploads first, skips the transcript check, and its fault is on the map before the upload finishes. Cancelling the recording withdraws the report.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Voice commands</b><div><p>Straight after the wake phrase: "mark in progress", "fixed", "ETR two hours", "take a photo", "road blocked", "flooding here", or an asset such as "pole 4417".</p><p class="lim">They act only right after the wake phrase, so the same words inside a report do nothing.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Interruptions</b><div><p>A phone call, another app taking the microphone or a headset being unplugged is handled without losing what was recorded.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Crash and reboot recovery</b><div><p>Audio is saved in 30-second compressed pieces. If the phone kills the app, restarts or loses signal, the work picks up where it stopped.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Dead microphone detection</b><div><p>The app notices when the microphone goes silent, switches to another one, or is muted by the phone.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Recording with no words</b><div><p>When a recording turns out to have no words in it, the phone says so and shows a notice. It is not dropped in silence.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Location trail</b><div><p>The phone keeps where the worker has been: a fix every 30 to 60 seconds while waiting and every second while recording, for the last 90 minutes or 50 km.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>One clock for everything</b><div><p>Audio, location and events share one clock, so "here" in a recording matches the right spot on the map.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="w"><b>Bluetooth earbud microphone</b><div><p>Speaking through earbuds instead of the phone's own microphone.</p><p class="lim">Needs real earbuds to build and test.</p></div><span class="pill w">Waiting</span></div>
+<div class="row" data-s="w"><b>Earbud button start</b><div><p>Starting a report by pressing the button on a headset.</p><p class="lim">Off until a security test on real hardware passes.</p></div><span class="pill w">Waiting</span></div>
+<div class="row" data-s="w"><b>Noise handling comparison</b><div><p>A test of three microphone modes to see which gives the best transcripts. Today the app records raw audio and does no noise cancelling, because cleaning audio was found to hurt transcription.</p><p class="lim">Needs recordings from the field.</p></div><span class="pill w">Waiting</span></div>
+</div>
+<div class="group"><h3>Checking and sending a report</h3>
+<div class="row" data-s="b"><b>Draft transcript on the phone</b><div><p>The phone makes its own rough text of what was said and shows it while the server's better version is on the way.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Check the transcript first</b><div><p>The scouter sees the server's transcript and fixes wrong words before the AI reads it. A report left unchecked for 60 minutes is processed anyway and marked unverified. The photos taken with the recording are shown here, to keep or leave out.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Read-back and voice answers</b><div><p>The phone reads the report aloud and the worker answers by voice: confirm, change or cancel. Every waiting report is asked about, one at a time, before the day's briefing. An urgent one nobody answered is asked about again after 10 minutes, three times at most.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Offline voice</b><div><p>Speech comes from the phone's own offline voice, or a small voice bundled in the app. It never uses an online voice. If neither works, it falls back to tones and text.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Does not talk over the worker</b><div><p>Spoken messages wait their turn while a report is being recorded or the worker is otherwise busy.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>On-screen review and edit</b><div><p>The worker can check and correct every field on screen, see the headline, the photos and the pin or location cloud.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Pick the asset</b><div><p>Tap to choose from nearby poles and equipment, or type or dictate its number. The list is nearest first.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Quick assessment</b><div><p>Large chips for condition, hazard and materials with quantities, or one sentence such as "broken pole, wires down, two crossarms".</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Damage checklists</b><div><p>Tap-through checklists that come from templates the utility sets up.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Corrections while offline</b><div><p>Corrections made with no signal are kept and sent later.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Photos</b><div><p>Take a photo during a report or from a fault card. Each is stamped with time and place, encrypted, and queued until it can upload.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Drawing on photos</b><div><p>Add arrows, outlines and text notes. The drawing is sent as a separate layer, so the original photo is untouched.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Before and after photos</b><div><p>Marking a fault fixed opens the camera for an after photo when the utility requires one.</p></div><span class="pill b">Built</span></div>
+</div>
+<div class="group"><h3>Faults, map and crew work</h3>
+<div class="row" data-s="b"><b>Faults near me</b><div><p>A list and plot of faults around the worker, nearest first, kept on the phone for use with no signal. Open faults are red triangles and fixed ones green circles.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Report, start work, mark fixed</b><div><p>A worker can file a fault where they stand and move it through its stages from the truck. Fault types come from the utility's own list. A critical type such as fire asks "Report Fire here?" before it is filed.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Duplicate check</b><div><p>If an open fault of the same type is within 150 feet, the app asks "Add to the existing report?" so two crews do not report the same downed wire.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Approach alert</b><div><p>A tone and a line such as "Downed wire, about 500 feet ahead" when driving toward an open fault. Once per fault per shift.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Offline territory map</b><div><p>A map of the crew's area that works with no signal: named streets, the utility's assets, faults, work orders and the crew's patrol zone. Tapping a marker shows its details.</p><p class="lim">Streets appear only if the utility has loaded a base map on its server.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Drop a pin</b><div><p>Press and hold the map to file a fault at that spot and not where the worker is standing.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Find an asset</b><div><p>Type or dictate "pole 4417" and the map moves there.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Markers that work without colour</b><div><p>Fault markers differ by shape, and are tested against three kinds of colour blindness and no colour at all.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Alerts from other crews</b><div><p>"Road blocked here" and "Flooding here" warnings shared between nearby crews, spoken once and shown on the map.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Work orders and restore timers</b><div><p>The crew's jobs with a countdown to the promised restore time, a warning 15 minutes before, and buttons to add 1, 2 or 4 hours.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Dispatch messages</b><div><p>Messages from the dispatcher are read aloud when the scouter is free. The scouter acknowledges by voice or types a reply, and can tap "On my way".</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Scouter status</b><div><p>The phone tells the server what the scouter is doing, such as on shift, reporting or on the way. Live position is shared only if the utility turns that on.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>How-to guides</b><div><p>The utility's guides, downloaded for offline reading: PDF, image, video or text, with title search. Guides show their headings and steps, and PDFs and pictures can be zoomed.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Today's briefing</b><div><p>A safety briefing for the day, shown on Home and spoken once per shift.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="w"><b>Closeout on the phone</b><div><p>A sign-off checklist and signature screen for the crew.</p><p class="lim">Needs the utility's own re-energize procedure. The console already has closeout.</p></div><span class="pill w">Waiting</span></div>
+</div>
+<div class="group"><h3>Sign-in, setup and upkeep</h3>
+<div class="row" data-s="b"><b>Connect to the utility's server</b><div><p>The app is pointed at one server by address and certificate fingerprint, and then trusts only that server.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Sign-in</b><div><p>Workers sign in through the utility's sign-in server. The pass the phone gets works only from that phone, so a stolen one is useless.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Fingerprint sign-in</b><div><p>A passkey can be added on top of the password so signing in again takes a fingerprint.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Visiting crew codes</b><div><p>A mutual-aid crew enters a one-time code and gets a short-lived guest account.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>App lock</b><div><p>Viewing reports needs the phone's PIN or fingerprint after a few idle minutes. Voice confirm and cancel still work while locked.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Bottom tabs and Settings</b><div><p>The main screens are tabs along the bottom. Settings holds sign-out, which first says how many recordings are still waiting to send, so nothing is uploaded under the wrong name.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Refused phone, in plain words</b><div><p>When the server refuses a phone, the app says why in plain words, keeps the technical code behind Details, and tries again once an administrator has allowed the phone.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="l"><b>Consent and location notice</b><div><p>Before the first shift the worker reads and accepts what is recorded and why.</p><p class="lim">The wording is a draft until legal review.</p></div><span class="pill l">Built, with a limit</span></div>
+<div class="row" data-s="b"><b>Works with no signal</b><div><p>Recordings, photos, corrections and location queue on the phone and send later. Only the first sign-in needs a connection.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Encrypted storage</b><div><p>Everything on the phone is encrypted, with a separate key for each recording.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Deletes only after proof</b><div><p>Once the server sends a signed receipt, the phone's copy is made permanently unreadable. Nothing is deleted before that.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>No screenshots, clean logs</b><div><p>Sensitive screens cannot be screenshotted and the app's logs never contain what was said.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="l"><b>App updates from the appliance</b><div><p>The app checks the utility's server for a new version, downloads it, checks it, and installs after the shift.</p><p class="lim">Not yet tried on a real phone.</p></div><span class="pill l">Built, with a limit</span></div>
+<div class="row" data-s="l"><b>Remote erase of a lost phone</b><div><p>An administrator revokes a phone and orders an erase. The phone checks the order is genuine, erases its data and keys, and confirms.</p><p class="lim">Needs the phone to come online. Not yet tried on a real phone.</p></div><span class="pill l">Built, with a limit</span></div>
+<div class="row" data-s="b"><b>Report a problem</b><div><p>Sends the worker's note, the app version and a cleaned-up log to support. Never recordings, transcripts or locations. Replies show in the app.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="l"><b>Glove-size and high-contrast screens</b><div><p>Large touch targets and a high-contrast setting for outdoor use.</p><p class="lim">Not tested in glare, rain or with gloves.</p></div><span class="pill l">Built, with a limit</span></div>
+<div class="row" data-s="b"><b>Battery and speed measurements</b><div><p>The app reports how long results take, how long uploads wait and battery use per shift, with no recording content.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="w"><b>Samsung battery-saver walkthrough</b><div><p>Guiding Samsung users through settings so the phone does not shut the app down. The steps are shown inside the app.</p><p class="lim">Whether the settings keep the app alive through a shift needs real Samsung phones.</p></div><span class="pill w">Waiting</span></div>
+<div class="row" data-s="w"><b>Install through the utility's device management</b><div><p>Delivering the app by the utility's own phone management system.</p><p class="lim">Needs the customer's system.</p></div><span class="pill w">Waiting</span></div>
+<div class="row" data-s="w"><b>iPhone app</b><div><p>The same reports, map, jobs and messages on an iPhone, with the shift shown on the lock screen.</p><p class="lim">In development and not available. It runs in Apple's simulator and has never run on an iPhone.</p></div><span class="pill w">In development</span></div>
+</div>
+</section>
+<section class="area" id="server"><h2>Server</h2><p>The program on the utility's own machine that receives reports and holds everything the console shows.</p>
+<div class="group"><h3>Receiving reports</h3>
+<div class="row" data-s="b"><b>Resumable uploads</b><div><p>Recordings arrive in pieces and carry on from where they stopped if the signal drops.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Signed both ways</b><div><p>The phone signs each recording so the server knows it is genuine. The server signs a receipt so the phone knows it arrived.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Encrypted all the way</b><div><p>On newer phones (Android 15 and later) recordings stay encrypted until the server, which test-decrypts before sending the receipt.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="l"><b>Genuine phone check</b><div><p>When a phone registers, the server checks it is an unmodified phone running the real app, against a list of revoked devices the utility imports.</p><p class="lim">Checked with an emulator. Real Pixel and Samsung phones still to be tried.</p></div><span class="pill l">Built, with a limit</span></div>
+<div class="row" data-s="b"><b>Cannot start a microphone</b><div><p>An automated check fails the build if any server operation could turn on a phone's microphone.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Live updates without Google</b><div><p>Phones hold an open line to the utility's server for news. There is no Firebase or other push service.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Urgent fast path</b><div><p>An urgent report files its fault as soon as the upload opens, before the audio has finished arriving.</p></div><span class="pill b">Built</span></div>
+</div>
+<div class="group"><h3>Faults and field operations</h3>
+<div class="row" data-s="b"><b>Fault lifecycle</b><div><p>Every fault moves through reported, assigned, in progress, remediated and verified, or is cancelled or marked duplicate. Each move records who, when and where.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Storm events, crews and work orders</b><div><p>The server groups faults into storms, people into crews and jobs into work orders, with a history of every restore-time change. A work order and its faults are kept in step: closing its last fault finishes the order, and cancelling the order returns its faults to reported.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Priority score</b><div><p>Each fault gets a score with its reasons, such as severity, critical sites nearby and customers affected.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Fault goes on the named pole</b><div><p>When a report names a pole that is in the register and close by, the fault is placed on that pole. The report keeps the phone's own position.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Needs attention</b><div><p>Four fixed rules list what a dispatcher should look at: no crew on a serious fault, no crew update, restore time passed, and a cluster of faults. No AI is involved.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Who to tell or send</b><div><p>For a serious fault the server suggests which scouters to notify and which crews could go, with road travel time.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Road routing offline</b><div><p>Travel times come from a routing engine on the server using a downloaded state road map.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Patrol zones and coverage</b><div><p>Areas to patrol, who is assigned, and how much has been covered.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Crew alerts</b><div><p>Road-blocked and flooding warnings shared between crews, with an expiry.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Dispatch messages with receipts</b><div><p>Each message tracks delivered, spoken and acknowledged, with any reply.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Scouter roster and statistics</b><div><p>Who is on shift and doing what, with figures over a chosen time window.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Live feed</b><div><p>One stream of everything as it happens, with saved filters.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Links and groups</b><div><p>The server suggests when two reports are the same fault or share a cause. A person confirms, and linked reports are handled as one.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Sign-off before closing</b><div><p>A fault cannot be verified until a "safe to re-energize" checklist is signed, where the utility requires it.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Photos kept sealed</b><div><p>Photos are stored encrypted with keys per organization.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Guides library</b><div><p>How-to guides by type of work, with versions.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Mutual aid</b><div><p>Enrolment codes, guest accounts that end, and a briefing for visiting crews.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Storm drills</b><div><p>A scripted fake storm for rehearsal or demos. Real faults never mix with drill data.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Materials roll-up</b><div><p>Materials named in reports are totalled with their cost by storm, feeder or patrol zone.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Storm numbers</b><div><p>Counts by stage, time in each stage, severities, work by crew, and an estimate of customers out.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Hot spots, density and timeline</b><div><p>Statistics that show where faults concentrate and how they arrive over time.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="l"><b>Accuracy loop</b><div><p>Workers' corrections feed a weekly word-error report and a list of words to favour in speech recognition.</p><p class="lim">Tried with computer voices and one person's recordings. It needs real field recordings to mean anything.</p></div><span class="pill l">Built, with a limit</span></div>
+</div>
+<div class="group"><h3>Maps and data in and out</h3>
+<div class="row" data-s="b"><b>Asset import</b><div><p>Load poles, transformers, lines and substations from GeoJSON, Shapefile or CSV, or seed from OpenStreetMap power data.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Map tiles from the server</b><div><p>The map is drawn from the utility's own server, and each person sees only what their role and territory allow.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Offline base map</b><div><p>Streets come from one map file the utility places on the server. Without it the map shows data on a blank background.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Weather layers</b><div><p>Upload weather files, or let the server pull from free public weather feeds that need no account. The pull is a switch and the feature still works when the feed is down.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Aerial imagery</b><div><p>Import aerial pictures, shown with their date and credit.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Public data</b><div><p>Census areas, public utility statistics and public outage history, always labelled as estimates and never as the utility's own counts.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Critical sites and customer counts</b><div><p>Hospitals, prisons and similar sites, and customers per area, loaded by the utility.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Exports</b><div><p>Download layers and trails in five formats, including CSV, GeoJSON, KML and GPX.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Read-only keys for GIS tools</b><div><p>ArcGIS and QGIS can read the data through a standard interface with a key that cannot change anything.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Storm summary PDF</b><div><p>A one-click PDF of a storm.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Evidence pack</b><div><p>One signed zip per work order: audio, transcript, history, trail, photos, checksums and the receipt. A separate tool verifies it.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Setup lists</b><div><p>Administrators enter circuit names, materials with prices, damage codes, checklists and the special words speech recognition should know.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="n"><b>Outage, ERP and work-order system links</b><div><p>Pushing reports into the systems a utility already runs, or receiving from them.</p></div><span class="pill n">Not built</span></div>
+<div class="row" data-s="n"><b>Automatic user provisioning (SCIM)</b><div><p>Creating and removing accounts from the utility's directory automatically.</p></div><span class="pill n">Not built</span></div>
+</div>
+</section>
+<section class="area" id="ai"><h2>Local AI</h2><p>Every model runs on the utility's server. The smallest machine measured is one Apple M5 Pro Mac with 48 GB of memory. No text, audio or photo is sent anywhere else.</p>
+<div class="group"><h3>Understanding a report</h3>
+<div class="row" data-s="l"><b>Speech to text</b><div><p>A speech model on the server (Parakeet) turns audio into text and is nudged toward the utility's own words, such as circuit names and materials. Long pauses are cut out first, because the model made up words in the silence.</p><p class="lim">On 39 recordings of one person in a mostly quiet room, 1.2% of words were wrong. Other voices and noise are untested.</p></div><span class="pill l">Built, with a limit</span></div>
+<div class="row" data-s="l"><b>Fact extraction</b><div><p>A language model (Qwen3-VL 30B, run with llama.cpp) fills a fixed form: type, severity, asset, materials, road access, crew and equipment needed, and a headline. If the model has not answered in 20 seconds, fixed rules make the report without it.</p><p class="lim">Every field was right on 53 of 90 invented reports, so a person still checks.</p></div><span class="pill l">Built, with a limit</span></div>
+<div class="row" data-s="b"><b>Nothing invented</b><div><p>Any pole number or circuit the model gives that was not actually said is dropped. Free-text fields with numbers nobody said are dropped too.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Second check</b><div><p>The model is asked again, value by value, whether the words bear it out. A doubt becomes a flag for the reviewer and changes nothing by itself.</p><p class="lim">Some correct reports get a needless flag.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Severity only goes up</b><div><p>The AI may rate something more serious than the worker did, never less.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Equipment damage type</b><div><p>A broken part with no type of its own, such as a cracked insulator, a cutout hanging open or a snapped guy wire, is filed as equipment damage. The words decide this, not the model.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="l"><b>Unclear reports wait for a person</b><div><p>A report that says nothing useful, names two problems or two poles, or carries a hazard nobody actually spoke of is held for a person and not filed on its own.</p><p class="lim">One recording still makes one report. Splitting it into two is not built.</p></div><span class="pill l">Built, with a limit</span></div>
+<div class="row" data-s="b"><b>Spoken numbers and IDs</b><div><p>A parser reads "P twelve oh four" and self-corrections such as "P-1204, no, sorry, P-1240". "Pole P three" finds P03.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Asset sanity check</b><div><p>A report is flagged when the asset named is unknown or far from where the worker was.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Location clouds</b><div><p>From phrases such as "two spans east" or "200 feet behind me", the server draws where the problem probably is, measured back along the road travelled.</p><p class="lim">No street-address lookup.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Photo captions</b><div><p>The same model can describe each photo and tag visible damage, which makes photos searchable.</p><p class="lim">Off unless the utility turns it on.</p></div><span class="pill b">Built</span></div>
+</div>
+<div class="group"><h3>Finding and connecting</h3>
+<div class="row" data-s="b"><b>Guide sections for each report</b><div><p>Each report is linked to the relevant parts of the utility's own guides, with the exact quote.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Questions about procedures</b><div><p>Ask a question and get an answer that quotes the guide, or "not covered" when the guides do not say.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Search by meaning</b><div><p>One search box over reports, transcripts, fault notes and assets. It matches numbers, words and meaning, says why each result matched, and respects role and territory.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Duplicate and related suggestions</b><div><p>The server proposes links between reports that look like the same event. A person decides.</p></div><span class="pill b">Built</span></div>
+</div>
+<div class="group"><h3>Helping at the desk</h3>
+<div class="row" data-s="b"><b>Digest</b><div><p>A plain summary of what is open, what needs attention and what changed, written by fixed rules, with every line linked to its records.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>AI wording of the digest</b><div><p>On request, the model rewrites the digest as a few sentences. A sentence containing a number or name that is not in the source is dropped.</p><p class="lim">Off unless the utility turns it on.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Ask for a layout change</b><div><p>Type "move the fault queue to the left". The model proposes changes, the server checks them against the rules, and nothing applies until the person approves.</p><p class="lim">Off unless the utility turns it on. The words typed are kept in the audit trail.</p></div><span class="pill b">Built</span></div>
+</div>
+</section>
+<section class="area" id="console"><h2>Web console</h2><p>The browser application for the people at the desk. It is served by the appliance and loads nothing from the internet. Where the server has no data for something, the console says so and shows no number.</p>
+<div class="group"><h3>Main screens</h3>
+<div class="row" data-s="b"><b>Ops map</b><div><p>The home screen. A map with layer switches, a "Needs attention" list, a live fault queue with filters and grouping, fault cards with history, location clouds and crew pins.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Dispatch</b><div><p>Assign a crew to a fault. Shows the priority and why, each crew's status, travel time and distance, and takes a restore time and a note. Crews that could go are listed by rank with the reasons.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>File a fault</b><div><p>Click the map to place a fault. The duplicate check offers to link it to an existing one. A critical type asks for confirmation first, and the point can be picked from the keyboard.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Crews</b><div><p>Each crew's status, members, current job, zone, last position and how many of its phones are reporting. Make a crew and set its lead.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Storm KPIs</b><div><p>A funnel of faults by stage, time in each stage, severities, customers-out estimate and work by crew, for any point in time, with a PDF.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Report</b><div><p>One report in full: transcript, audio playback, extracted fields, location rings and trail, the linked fault and the supervisor's verdict.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Reports list</b><div><p>Browse reports, search photos by caption, correct a transcript, edit with a reason and see every revision.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Closeout</b><div><p>Before and after photos with drawings, measurements against limits, the checklist, a signature, then verify or send back.</p><p class="lim">Nothing to sign until an administrator adds the checklist template.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Patrol and hazards</b><div><p>Zones, coverage, assigning patrols, drawing a zone and clearing alerts. A zone with no crew can be closed.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Area reports</b><div><p>Faults per territory and per scouter, credit for hazard alerts, and materials with cost. Canceled faults are counted apart.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Digest</b><div><p>What is open, what needs attention, what changed and what is due, for a storm or territory. Copies as text.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Search</b><div><p>The search described under Local AI.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Live feed</b><div><p>Everything as it happens, with saved filters and recordings playable in place.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Messages</b><div><p>Everything sent and who has read it. Write to a crew, a zone, a role or chosen people.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Scouters</b><div><p>Who is doing what now, statistics over a window, and each person's place on the map.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Fault links</b><div><p>Settle suggested links, link by hand, split a group, and see who could take a fault.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Fault analysis</b><div><p>Counts over time, hot spots, density and linked reports. It opens on the chosen storm, counted by the hour. Each chart is also a table.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Work orders</b><div><p>List, create and change orders with a reason, move their status, see history and download the evidence pack.</p></div><span class="pill b">Built</span></div>
+</div>
+<div class="group"><h3>On every screen</h3>
+<div class="row" data-s="b"><b>Dark theme</b><div><p>Chosen under Appearance in the account menu. Until someone chooses, it follows the computer's own setting. The map and the charts have dark colours too.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Server away banner</b><div><p>When the server or the network goes away, a banner says so within seconds and the person stays signed in. A press made then fails and is never sent later. Lists say from when they are, and everything is fetched again when the server is back.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Keyboard use</b><div><p>"Skip to the content" is the first stop on every screen, a dialog starts at its first field and gives the focus back when it closes, and whole tasks can be done without a mouse.</p></div><span class="pill b">Built</span></div>
+</div>
+<div class="group"><h3>Ops map tools and layers</h3>
+<div class="row" data-s="b"><b>Click an asset</b><div><p>Click a line, pole or station to see its open faults.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Draw an area</b><div><p>Draw a shape and count or export the faults inside it.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Timeline</b><div><p>Pick a stretch of time to narrow the map, the queue and the reports.</p><p class="lim">Crews and alerts are shown as they are now, not as they were.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Trade switch</b><div><p>Switch the map between electrical, gas and building views.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Scouter positions</b><div><p>Where scouters are and how old each position is.</p><p class="lim">Only when the utility turns live positions on.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Imagery swipe</b><div><p>Slide between two aerial pictures, for example before and after a storm.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Weather, critical sites and public estimates</b><div><p>Layers that can be switched on over the map.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="n"><b>Equipment readings</b><div><p>Voltage, load and temperature of equipment. The server has no source for these, so the console shows none.</p></div><span class="pill n">Not built</span></div>
+</div>
+<div class="group"><h3>Arranging the ops map</h3>
+<div class="row" data-s="b"><b>Customize by hand</b><div><p>Move, resize, collapse, hide and show the panels beside the map, set column widths and swap sides. Everything works from the keyboard.</p><p class="lim">Buttons and keys only, no drag and drop. Needs a screen at least 1024 pixels wide.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Saved views</b><div><p>Each person keeps up to 20 named arrangements, switches between them, undoes the last save and copies a link.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Layers and filters in the view</b><div><p>A view remembers which layers are on, where the map opens and the queue's filters.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Map styling</b><div><p>Pin size, labels, line weight, opacity and colours, chosen from fixed options.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Role presets</b><div><p>An administrator gives each role a starting arrangement. Three ship ready: Storm triage, Crew dispatch and Report review.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Locks</b><div><p>An administrator locks the parts people must not change. The server refuses a save that crosses a lock.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Old views keep working</b><div><p>A build check fails if a view saved by an earlier release would stop loading.</p></div><span class="pill b">Built</span></div>
+</div>
+<div class="group"><h3>Watches and live tiles</h3>
+<div class="row" data-s="b"><b>Watches</b><div><p>Choose something to look out for, such as critical faults with no crew. While it is true, a line shows in the live area of the ops map, and it can turn on one map layer.</p><p class="lim">Checked only while a console is open. A fault counts toward a feeder only when its report names a pole or other equipment.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Try a Watch on the last storm</b><div><p>Before saving, see what the Watch matches now and what it would have done in the last storm.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="l"><b>Ask for a Watch in words</b><div><p>Type what to watch for. The model fills in a form, and nothing is saved until the person approves.</p><p class="lim">Off unless the utility turns it on. About one request in twenty comes out wrong or is wrongly refused.</p></div><span class="pill l">Built, with a limit</span></div>
+<div class="row" data-s="b"><b>Live tiles</b><div><p>A number or a short ranking that stays on the map and keeps up with the data.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Personal locks</b><div><p>One click keeps a part of the screen from being rearranged. The fault queue and Needs attention keep updating.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>A limit on new lines</b><div><p>At most 10 new lines in 10 minutes for each person. The rest are folded together, and each line says why it is there.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Digest when a Watch fires</b><div><p>A short account of what is new since the person last had one.</p><p class="lim">Off unless the utility turns it on.</p></div><span class="pill b">Built</span></div>
+</div>
+<div class="group"><h3>Administration screens</h3>
+<div class="row" data-s="b"><b>Storm events</b><div><p>Open and close a storm.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Drills</b><div><p>Upload a script, assign the cast, follow the call sheet on a map and see the result call by call.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Phones</b><div><p>Fleet health, enrolled phones, recordings a phone has not sent, revoke and erase.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Exports and GIS keys</b><div><p>Download data and manage read-only keys.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Mutual aid</b><div><p>Make codes for visiting crews with a QR code, list guests and end their access.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Weather layers</b><div><p>Upload, retire, and see what the weather pull asks for and when it last worked.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Guides and questions</b><div><p>Manage guides and versions, read them in place (PDFs open in the page), and ask questions with the quoted passage marked.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Setup</b><div><p>Lists, materials with spreadsheet upload, checklists and briefings with earlier versions, speech words, and accuracy by week.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Imports</b><div><p>Map the columns of a CSV, do a trial run, upload with progress, get refused rows back, and see history.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Temporary access</b><div><p>Ask for emergency access, approve or deny it, and end it. Every use is recorded.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Retention</b><div><p>Rules for how long things are kept, with what each change will delete, legal holds and deletion receipts.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Audit</b><div><p>Export for a security monitoring system, daily anchor files and how to run the checking tool.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>License and support</b><div><p>License state and the commands to install one or make a support bundle.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Layout presets</b><div><p>The administrator's screen for role presets, defaults, locks, history and undo.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Signed-in browsers</b><div><p>List the browsers signed in as you and remove one. Other people's are listed apart, with their names.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="n"><b>Settings screen</b><div><p>Server settings such as turning AI features on are changed with signed files on the server. The console has no screen for them.</p></div><span class="pill n">Not built</span></div>
+</div>
+</section>
+<section class="area" id="security"><h2>Security and records</h2><p>The buyers are cautious, and recordings of people at work are sensitive. Much of the project is about proving who did what and keeping data where it belongs.</p>
+<div class="group"><h3>Who can see what</h3>
+<div class="row" data-s="l"><b>Roles</b><div><p>Field worker, dispatcher, supervisor, administrator and auditor, narrowed further by type of work and by territory. Dispatchers can send crews to faults. Verifying and canceling faults and managing crews stay with supervisors.</p><p class="lim">A working guess until a utility confirms its own roles.</p></div><span class="pill l">Built, with a limit</span></div>
+<div class="row" data-s="b"><b>Organizations kept apart</b><div><p>The database itself enforces that each organization sees only its own rows.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Passes tied to one device</b><div><p>Sign-in passes are bound to the phone or browser they were issued to. A person may have five signed-in browsers.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Fresh sign-in for sensitive actions</b><div><p>Actions such as revoking a phone ask the person to sign in again first.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Emergency access</b><div><p>Temporary extra access can be granted in an emergency. Every use is audited, and it cannot be used for governance actions.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Audio playback is logged</b><div><p>Listening to a recording needs its own permission and leaves an audit record.</p></div><span class="pill b">Built</span></div>
+</div>
+<div class="group"><h3>Proof and retention</h3>
+<div class="row" data-s="b"><b>Tamper-evident audit log</b><div><p>Each audit entry is chained to the one before. Checkpoints every 15 minutes and a signed daily anchor make later tampering detectable.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Trusted time stamps</b><div><p>A time-stamp authority on the appliance stamps the checkpoints.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Independent checking tool</b><div><p>A small standalone program checks the audit log and evidence packs away from the server.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Export to security monitoring</b><div><p>Audit events can be sent to the utility's own monitoring system.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Retention rules and legal holds</b><div><p>Each organization sets how long things are kept. Deletion is automatic, checked and receipted, and a legal hold suspends it.</p><p class="lim">The periods themselves wait on legal review.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Signed settings</b><div><p>Organization settings are applied as signed layers, so a change is attributable.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>History is never overwritten</b><div><p>Corrections to a report are added as revisions. The original stays.</p></div><span class="pill b">Built</span></div>
+</div>
+<div class="group"><h3>Supply chain</h3>
+<div class="row" data-s="b"><b>Reproducible app builds</b><div><p>The app is built twice and the two results compared, to show it is exactly the code in the repository.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Parts lists and vulnerability gate</b><div><p>A list of every component in the app and the server is produced, and the build fails if one has a known exploited vulnerability.</p><p class="lim">Operating-system packages inside container images are not scanned.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Pinned dependencies</b><div><p>The checksum of every app dependency is pinned and reviewed when it changes.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>The utility signs its own app</b><div><p>The release signing key belongs to the utility and never goes to the build service.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="l"><b>Security pack for buyers</b><div><p>Control mappings to common standards, a threat model, an assessment summary and the egress results.</p><p class="lim">No independent penetration test.</p></div><span class="pill l">Built, with a limit</span></div>
+</div>
+</section>
+<section class="area" id="appliance"><h2>Running it</h2><p>How the system is installed and kept healthy on the utility's own hardware.</p>
+<div class="group"><h3>The appliance</h3>
+<div class="row" data-s="l"><b>One command to manage it</b><div><p>rscribe installs, upgrades, rolls back, backs up, restores, runs a preflight check and prints the phone setup details.</p><p class="lim">The newest install, upgrade and rollback fixes have been tested only against a simulated Docker.</p></div><span class="pill l">Built, with a limit</span></div>
+<div class="row" data-s="b"><b>Signed releases</b><div><p>Release bundles are signed and checked before install. Nothing is pulled from the internet during install.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="l"><b>No calls home</b><div><p>An egress lab runs the whole appliance on a sealed network and records every lookup. A build check also scans for new outside addresses.</p><p class="lim">The sealed-network test of 23 December found no outside lookups, but its AI part used smaller stand-in models. It hasn't been repeated since.</p></div><span class="pill l">Built, with a limit</span></div>
+<div class="row" data-s="b"><b>Backups</b><div><p>Continuous database backups and an hourly mirror of files, with a scripted restore drill.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Monitoring</b><div><p>Dashboards, logs and alert emails through the utility's own mail server, all on the appliance.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Offline license</b><div><p>A license file shows a banner when it lapses. It never locks the system.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Support bundle</b><div><p>A diagnostic bundle with personal data, locations and audio references removed, previewed before it is made.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="l"><b>AI model setup</b><div><p>Commands install the model servers. They run on Apple hardware or on a Linux server with an NVIDIA card.</p><p class="lim">Speed has been measured on Apple hardware only.</p></div><span class="pill l">Built, with a limit</span></div>
+<div class="row" data-s="b"><b>Road map, imagery and revocation list imports</b><div><p>Commands load the routing data, aerial imagery and the list of revoked phones from files.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="b"><b>Phone app releases</b><div><p>A command places a signed app build on the appliance for phones to pick up.</p></div><span class="pill b">Built</span></div>
+<div class="row" data-s="l"><b>Signed release app</b><div><p>The phone app has its own icon, a launch screen and a signed release build, version 1.0.0, that carries its speech models so nothing is downloaded. The release connects only to https servers.</p><p class="lim">Not yet run against a server: the test server has no https address.</p></div><span class="pill l">Built, with a limit</span></div>
+<div class="row" data-s="l"><b>Demo script</b><div><p>A wind-storm scenario with a presenter's script and a server-side dry run.</p><p class="lim">Not yet rehearsed on phones.</p></div><span class="pill l">Built, with a limit</span></div>
+</div>
+</section>
+</main></div>
+<footer><div class="wrap"><span>© 2026 Rscribe</span><a href="/">Back to the front page</a></div></footer>
+<script>
+const $=s=>[...document.querySelectorAll(s)],q=document.getElementById("q"),keys=$(".tools button"),rows=$(".row");
+document.querySelector(".tools").hidden=false;
+function show(){
+  const w=q.value.trim().toLowerCase(),on=keys.filter(k=>k.ariaPressed==="true").map(k=>k.dataset.s);
+  let n=0;
+  rows.forEach(r=>{const ok=(!on.length||on.includes(r.dataset.s))&&r.textContent.toLowerCase().includes(w);r.hidden=!ok;n+=ok});
+  $(".group").forEach(g=>g.hidden=!g.querySelector(".row:not([hidden])"));
+  $(".area").forEach(a=>a.hidden=!a.querySelector(".group:not([hidden])"));
+  document.getElementById("count").textContent=n+" of "+rows.length;
+  document.getElementById("none").hidden=n>0;
+}
+q.addEventListener("input",show);
+keys.forEach(k=>k.addEventListener("click",()=>{k.ariaPressed=String(k.ariaPressed!=="true");show()}));
+show();
+</script>
+</body></html>
